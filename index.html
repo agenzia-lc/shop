@@ -31,8 +31,18 @@ nav a{color:var(--muted);text-decoration:none;font-weight:600}
 nav a:hover{color:var(--white)}
 .cart-btn{border:0;background:var(--blue);color:#fff;padding:10px 18px;font:700 15px var(--b);cursor:pointer;display:flex;gap:10px;align-items:center;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
 .cart-btn b{background:#fff;color:var(--deep);border-radius:20px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
-.cart-btn.bump{animation:bump .5s}
-@keyframes bump{40%{transform:scale(1.15) skewX(-8deg)}}
+.cartw{display:inline-block}
+.cart-ico{flex:none;display:block}
+.cart-btn.bump{animation:bump .9s}
+@keyframes bump{20%{transform:scale(1.22) skewX(-8deg)}45%{transform:scale(.97)}70%{transform:scale(1.12) skewX(-6deg)}}
+/* bagliore: il filtro sta sul contenitore perche' il clip-path del pulsante taglierebbe l'ombra */
+.cart-btn{position:relative;transition:transform .35s cubic-bezier(.2,.9,.2,1)}
+.cartw.flash{filter:drop-shadow(0 0 6px rgba(255,255,255,.55))}
+.cartw.flash .cart-btn{transform:scale(1.2)}
+/* riflesso che attraversa il pulsante (il clip-path lo tiene dentro la forma) */
+.cartw.flash .cart-btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-130%) skewX(-20deg);animation:cartShine 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes cartShine{0%{transform:translateX(-130%) skewX(-20deg)}45%,100%{transform:translateX(330%) skewX(-20deg)}}
+@media (prefers-reduced-motion:reduce){.cartw.flash .cart-btn::after{animation:none;display:none}}
 
 /* hero */
 .hero{position:relative;min-height:100vh;padding:110px 0 70px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(115deg,var(--bg) 30%,var(--navy) 100%)}
@@ -382,7 +392,6 @@ body.loading .gauge .wreath{opacity:0}
 .marquee .fest{color:var(--gold)}
 /* footer */
 .fest-note{display:block;margin-top:10px;color:var(--gold);font-weight:600;letter-spacing:.02em}
-.foot-credit{display:block;margin-top:10px}
 @media(max-width:820px){.gauge .wreath{inset:-5%}.garland i:nth-child(even){display:none}}
 @media(prefers-reduced-motion:reduce){.garland i{animation:none}#snow{display:none}}
 </style>
@@ -406,7 +415,7 @@ body.loading .gauge .wreath{opacity:0}
 <header><div class="wrap">
   <a class="logo" href="#top"><img class="mark" src="agenzia-nobg.png" alt="" onerror="this.remove()"><span>L'<i>AGENZIA</i></span></a>
   <nav><a href="#acquisti">Acquisti</a>
-  <button class="cart-btn" id="openCart" aria-label="Apri il carrello">Carrello <b id="count">0</b></button></nav>
+  <span class="cartw" id="cartw"><button class="cart-btn" id="openCart" aria-label="Apri il carrello"><svg class="cart-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.7 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7H6.2"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17.5" cy="20" r="1.4" fill="currentColor"/></svg>Carrello <b id="count">0</b></button></span></nav>
 </div><div class="garland" id="garland" aria-hidden="true"></div></header>
 
 <main id="top">
@@ -491,7 +500,7 @@ body.loading .gauge .wreath{opacity:0}
     <div class="grid" id="grid"></div>
   </div></section>
 </main>
-<footer><div class="foot-brand"><img class="foot-logo" src="agenzia-nobg.png" alt="" onerror="this.remove()"><a class="dc" href="https://discord.gg/tqvYCmZY6s" target="_blank" rel="noopener noreferrer" aria-label="Entra nel nostro Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></div>L'Agenzia · Il futuro è tuo. Progettato per Lemon City RP V12.<span class="fest-note">Buone Feste e un sereno 2027.</span><span class="foot-credit">© 2026 Agenzia-shop lc — Developed by Piccione &amp; Giagio</span></footer>
+<footer><div class="foot-brand"><img class="foot-logo" src="agenzia-nobg.png" alt="" onerror="this.remove()"><a class="dc" href="https://discord.gg/tqvYCmZY6s" target="_blank" rel="noopener noreferrer" aria-label="Entra nel nostro Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></div>L'Agenzia · Il futuro è tuo. Progettato per Lemon City RP V12.<span class="fest-note">Buone Feste e un sereno 2027.</span></footer>
 
 <dialog class="cfg" id="cfg" aria-labelledby="cfgT">
   <div class="cfg-fx" aria-hidden="true"><b class="b1"></b><b class="b2"></b><div class="cfg-sl" id="cfgSl"></div><b class="s"></b></div>
@@ -509,7 +518,7 @@ body.loading .gauge .wreath{opacity:0}
     <div class="ct"><div><span>03</span>Colore fiamma</div><output id="colN"></output></div>
     <div class="cols" id="cols" role="radiogroup" aria-label="Colore fiamma"></div>
     <div class="ct"><div><span>04</span><label for="rF">Fiamma</label></div><output id="fV"></output></div>
-    <div class="meter"><div class="bl" id="fB" aria-hidden="true"></div><input id="rF" type="range" min="0.5" max="3.6" step="0.1"></div>
+    <div class="meter"><div class="bl" id="fB" aria-hidden="true"></div><input id="rF" type="range" min="0.5" max="3.5" step="0.1"></div>
     <div class="ct"><div><span>05</span><label for="rP">Scoppiettio</label></div><output id="pV"></output></div>
     <div class="meter"><div class="bl" id="pB" aria-hidden="true"></div><input id="rP" type="range" min="0" max="100" step="5"></div>
   </div>
@@ -560,11 +569,12 @@ const P=[
 ];
 const fmt=n=>'$'+Math.round(n).toLocaleString('it-IT');
 let cart=[],mode='t',cm='t';
-try{cart=JSON.parse(localStorage.getItem('ag-cart2')||'[]');mode=localStorage.getItem('ag-mode')||'t';if(!Array.isArray(cart))cart=[]}catch(e){cart=[]}
+/* niente viene salvato: a ogni apertura il carrello e' vuoto e si parte da soldi rintracciabili */
+try{localStorage.removeItem('ag-cart2');localStorage.removeItem('ag-mode')}catch(e){}
 if(mode!=='t'&&mode!=='n')mode='t';
 /* ogni riga ricorda in che modalita' e' stata aggiunta (migra i carrelli vecchi) */
 cart=cart.filter(l=>l&&P.some(p=>p.id===l.id)).map(l=>{const m=(l.m==='n'||l.m==='t')?l.m:mode;return {...l,m,q:Math.max(1,+l.q||1),k:l.cfg&&l.k?l.k:l.id+'-'+m}});
-const save=()=>{try{localStorage.setItem('ag-cart2',JSON.stringify(cart));localStorage.setItem('ag-mode',mode)}catch(e){}};
+const save=()=>{};
 /* prodotti con modulo di configurazione (Antilag e Bundle che lo include) */
 const CFG_IDS=['al','bd'];
 const SOUNDS=['Elegy RH8','Italia EffX','Deluxo CTX','Truffade Cronos'];
@@ -670,16 +680,17 @@ function renderCart(){
   $('#items').innerHTML=mine.length?mine.map(l=>{const p=P.find(x=>x.id===l.id);tot+=p[l.m]*l.q;
    const ctrl=l.cfg?`<button type="button" class="mod" data-d="mod" data-k="${l.k}">Modifica configurazione</button><button type="button" class="rm" data-d="rm" data-k="${l.k}">Rimuovi</button>`
      :`<button type="button" data-d="-1" data-k="${l.k}" aria-label="Diminuisci">−</button><span>${l.q}</span><button type="button" data-d="1" data-k="${l.k}" aria-label="Aumenta">+</button><button type="button" class="rm" data-d="rm" data-k="${l.k}">Rimuovi</button>`;
-   return `<div class="row"><div><b>${p.name}</b>${l.cfg?`<small class="cfgtxt">${cfgText(l.cfg)}</small>`:''}
+   return `<div class="row"><div><b>${p.name}</b>${l.id==='bd'?'<small class="cfgtxt">Include: Antilag 2.0 + Launch Control 2.0</small>':''}${l.cfg?`<small class="cfgtxt">${l.id==='bd'?'Antilag 2.0 → ':''}${cfgText(l.cfg)}</small>`:''}
    <div class="qty">${ctrl}</div></div><b>${fmt(p[l.m]*l.q)}</b></div>`}).join('')
    :(cart.length?'<p class="empty">Nessun prodotto in questa sezione.</p>':'<p class="empty">Il carrello è vuoto. Scegli un prodotto dagli Acquisti.</p>');
-  $('#total').textContent=fmt(tot);$('#count').textContent=cnt('t')+cnt('n');
+  $('#total').textContent=fmt(tot);$('#count').textContent=cnt('t')+cnt('n');if(!cart.length)unflash();
   $$('[data-cm]').forEach(b=>{const n=cnt(b.dataset.cm),lab=b.dataset.cm==='t'?'Rintracciabili':'Non rintracciabili';b.textContent=n?`${lab} (${n})`:lab});
 }
 function setMode(m){mode=m;document.body.classList.toggle('red',m==='n');$$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));save();renderPrices()}
 function setCm(m){cm=m;$$('[data-cm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cm===m));renderCart()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b){setMode(b.dataset.mode);return}const c=e.target.closest('[data-cm]');if(c)setCm(c.dataset.cm)});
-const bump=()=>{const c=$('#openCart');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')};
+const bump=()=>{const w=$('#cartw');w.classList.remove('flash');void w.offsetWidth;w.classList.add('flash')};
+function unflash(){$('#cartw').classList.remove('flash')}
 $('#grid').addEventListener('click',e=>{
   const b=e.target.closest('.add');if(!b)return;
   const id=b.dataset.id;
@@ -725,12 +736,12 @@ function sync(){
   $('#colN').textContent=COLS[st.c][0];
   $('#fV').textContent=st.f.toFixed(1)+'×';$('#pV').textContent=st.p+'%';
   $('#rF').value=st.f;$('#rP').value=st.p;
-  blocks($('#fB'),Math.round((st.f-.5)/3.1*19)+1);
+  blocks($('#fB'),Math.round((st.f-.5)/3*19)+1);
   blocks($('#pB'),Math.round(st.p/100*20));
 }
 function openCfg(k,id){
   editK=k;editId=id;lastBtn=document.activeElement;
-  const l=k&&cart.find(x=>x.k===k);st=l?{...l.cfg}:defCfg();st.f=Math.min(3.6,Math.max(.5,+st.f||2.4));
+  const l=k&&cart.find(x=>x.k===k);st=l?{...l.cfg}:defCfg();st.f=Math.min(3.5,Math.max(.5,+st.f||2.4));
   const p=P.find(x=>x.id===id);
   dlg.classList.toggle('red',(l?l.m:mode)==='n');
   $('#cfgT').textContent='Configura il tuo '+(id==='bd'?'Antilag 2.0 (Bundle)':'Antilag 2.0');
@@ -770,7 +781,7 @@ $('#cfgOk').onclick=()=>{
   else cart.push({k:editId+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),id:editId,m:mode,q:1,cfg:{...st}});
   save();renderCart();closeCfg();if(!editK)bump();
 };
-const setOpen=o=>{document.body.classList.toggle('open',o);$('#drawer').setAttribute('aria-hidden',!o);
+const setOpen=o=>{if(o)unflash();document.body.classList.toggle('open',o);$('#drawer').setAttribute('aria-hidden',!o);
   if(o){const other=mode==='t'?'n':'t';setCm(!cart.some(l=>l.m===mode)&&cart.some(l=>l.m===other)?other:mode);setTimeout(()=>$('#closeCart').focus(),50)}else $('#openCart').focus()};
 $('#openCart').onclick=()=>setOpen(true);$('#closeCart').onclick=$('#veil').onclick=()=>setOpen(false);
 addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
@@ -779,7 +790,7 @@ $('#checkout').onclick=async()=>{
   const mine=cart.filter(l=>l.m===cm);
   if(!mine.length){m.className='msg err';m.textContent='Aggiungi almeno un prodotto in questa sezione.';return}
   if(!dc){m.className='msg err';m.textContent='Inserisci il tuo nome Discord o il tuo ID Discord.';$('#disc').focus();return}
-  let tot=0;const L=mine.map(l=>{const p=P.find(x=>x.id===l.id);tot+=p[cm]*l.q;return `- ${l.q}x ${p.name} (${fmt(p[cm]*l.q)})`+(l.cfg?`\n   - Suono: ${SOUNDS[l.cfg.s]}\n   - Intensità: ${INTS[l.cfg.i].n}\n   - Colore: ${COLS[l.cfg.c][0]}\n   - Fiamma: ${l.cfg.f.toFixed(1)}×\n   - Scoppiettio: ${l.cfg.p}%`:'')});
+  let tot=0;const L=mine.map(l=>{const p=P.find(x=>x.id===l.id);tot+=p[cm]*l.q;return `- ${l.q}x ${p.name} (${fmt(p[cm]*l.q)})`+(l.id==='bd'?'\n   - Include: Antilag 2.0 + Launch Control 2.0':'')+(l.cfg?`\n   - Suono: ${SOUNDS[l.cfg.s]}\n   - Intensità: ${INTS[l.cfg.i].n}\n   - Colore: ${COLS[l.cfg.c][0]}\n   - Fiamma: ${l.cfg.f.toFixed(1)}×\n   - Scoppiettio: ${l.cfg.p}%`:'')});
   const txt=`Ordine L'Agenzia\nDiscord: ${dc}\nPagamento: ${cm==='t'?'soldi rintracciabili':'soldi non rintracciabili'}\n${L.join('\n')}\nTotale: ${fmt(tot)}`;
   const other=cm==='t'?'n':'t',extra=cart.some(l=>l.m===other)?' Nell\'altra sezione hai altri prodotti: copia anche quell\'ordine.':'';
   m.textContent='';thanks(txt,extra);
